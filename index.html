@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>小學一年級中文下學期工作紙大挑戰</title>
+    <style>
+        body {
+            font-family: "Microsoft JhengHei", "PingFang HK", sans-serif;
+            background-color: #f0fdf4;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1, h2 {
+            text-align: center;
+            color: #276749;
+        }
+        h1 { font-size: 32px; margin-bottom: 10px; }
+        
+        /* 首頁選單樣式 */
+        #home-screen {
+            text-align: center;
+        }
+        .intro {
+            font-size: 18px;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .menu-btn {
+            background-color: #48bb78;
+            color: white;
+            padding: 20px 10px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.2s, background-color 0.2s;
+        }
+        .menu-btn:hover {
+            background-color: #38a169;
+            transform: translateY(-3px);
+        }
+
+        /* 工作紙頁面樣式 */
+        #quiz-screen {
+            display: none;
+        }
+        .nav-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            background: #fff;
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .btn-back {
+            background-color: #cbd5e0;
+            color: #2d3748;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .btn-back:hover { background-color: #a0aec0; }
+        
+        .question-card {
+            background: #fff;
+            padding: 20px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-left: 5px solid #48bb78;
+        }
+        .question-text {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .option-label {
+            display: block;
+            background: #f7fafc;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+        .option-label:hover {
+            background: #f0fff4;
+            border-color: #9ae6b4;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        .actions {
+            margin-top: 15px;
+            display: flex;
+            gap: 10px;
+        }
+        .btn-hint {
+            background-color: #fbd38d;
+            color: #744210;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .btn-hint:hover { background-color: #f6ad55; }
+        
+        .feedback-area {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+            font-size: 16px;
+        }
+        .feedback-area.correct {
+            background-color: #c6f6d5;
+            color: #22543d;
+            border-left: 4px solid #38a169;
+        }
+        .feedback-area.incorrect {
+            background-color: #fed7d7;
+            color: #742a2a;
+            border-left: 4px solid #e53e3e;
+        }
+        .hint-box {
+            display: none;
+            background: #fffaf0;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border-radius: 6px;
+            border-left: 4px solid #ecc94b;
+            color: #975a16;
+        }
+        .submit-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+        .btn-submit {
+            background-color: #38a169;
+            color: white;
+            padding: 15px 30px;
+            font-size: 20px;
+            border-radius: 30px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .btn-submit:hover { background-color: #2f855a; }
+        
+        #result-display {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #276749;
+            margin-top: 20px;
+        }
+
+        /* 列印模式設定 */
+        @media print {
+            body { background-color: #fff; padding: 0; }
+            #home-screen, .nav-bar, .btn-hint, .submit-container, #result-display, .feedback-area, .hint-box { display: none !important; }
+            #quiz-screen { display: block !important; }
+            .question-card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+            .option-label { border: none !important; background: none !important; padding: 5px 0; }
+            input[type="radio"] { appearance: none; -webkit-appearance: none; border: 1px solid #000; width: 15px; height: 15px; border-radius: 50%; display: inline-block; position: relative; top: 2px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="home-screen">
+        <h1>📚 小學一年級中文下學期</h1>
+        <h1>工作紙大挑戰</h1>
+        <p class="intro">請選擇你想挑戰的工作紙（第 1 至 10 份），每份都有 10 條題目喔！</p>
+        <div class="menu-grid" id="menu-container">
+            </div>
+    </div>
+
+    <div id="quiz-screen">
+        <div class="nav-bar">
+            <button class="btn-back" onclick="goHome()">🏠 返回主頁</button>
+            <h2 id="quiz-title" style="margin:0;">工作紙標題</h2>
+            <div style="width: 80px;"></div> </div>
+
+        <div id="quiz-container">
+            </div>
+
+        <div class="submit-container">
+            <button class="btn-submit" onclick="checkAnswers()">✅ 完成，對答案！</button>
+            <div id="result-display"></div>
+        </div>
+    </div>
+
+    <script>
+        // 10份工作紙的完整資料庫
+        const allQuizzes = [
+            // 第一份：基礎量詞、反義詞與標點
+            [
+                { q: "1. 量詞：妹妹有一（　）紅蘋果。", options: ["個", "隻", "條", "本"], ans: 0, hint: "圓形水果常用的量詞。", rationale: "「個」適合用來計算蘋果。" },
+                { q: "2. 量詞：公園裡有一（　）小狗。", options: ["隻", "張", "把", "座"], ans: 0, hint: "動物通常用這個量詞。", rationale: "「隻」用來計算動物。" },
+                { q: "3. 反義詞：「長」的相反詞是？", options: ["短", "高", "矮", "大"], ans: 0, hint: "不長就是...", rationale: "「長」和「短」是反義詞。" },
+                { q: "4. 反義詞：「多」的相反詞是？", options: ["少", "小", "壞", "慢"], ans: 0, hint: "數量不多就是...", rationale: "「多」和「少」是反義詞。" },
+                { q: "5. 標點：今天的天氣真好啊（　）", options: ["！", "？", "。", "，"], ans: 0, hint: "帶有強烈讚嘆語氣。", rationale: "感嘆句句末用感嘆號「！」。" },
+                { q: "6. 標點：你做完功課了嗎（　）", options: ["？", "。", "！", "、"], ans: 0, hint: "這是一個問題。", rationale: "疑問句句末用問號「？」。" },
+                { q: "7. 標點：哥哥安靜地溫習（　）", options: ["。", "？", "！", "，"], ans: 0, hint: "平平淡淡說完一件事。", rationale: "陳述句句末用句號「。」。" },
+                { q: "8. 代名詞：（　）是一隻會唱歌的小鳥。", options: ["牠", "他", "她", "它"], ans: 0, hint: "代表動物的字。", rationale: "「牠」代表動物。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["我每天都自己洗臉。", "我自己洗臉都每天。", "每天自己洗臉我都。", "我洗臉自己都每天。"], ans: 0, hint: "人物 + 時間 + 動作", rationale: "基本句型是「人物+時間+動作」。" },
+                { q: "10. 詞語：哪個詞最適合形容「下雨天」？", options: ["潮濕", "炎熱", "乾燥", "晴朗"], ans: 0, hint: "充滿水分的感覺。", rationale: "下雨天空氣水分多，會「潮濕」。" }
+            ],
+            // 第二份
+            [
+                { q: "1. 量詞：馬路上有一（　）巴士。", options: ["架", "隻", "本", "棵"], ans: 0, hint: "有輪子的交通工具。", rationale: "「架」或「輛」用來計算車輛。" },
+                { q: "2. 量詞：山坡上種了一（　）大樹。", options: ["棵", "張", "把", "件"], ans: 0, hint: "植物常用的量詞。", rationale: "「棵」用來計算植物。" },
+                { q: "3. 反義詞：「大」的相反詞是？", options: ["小", "多", "少", "長"], ans: 0, hint: "體積不大就是...", rationale: "「大」和「小」是反義詞。" },
+                { q: "4. 反義詞：「輕」的相反詞是？", options: ["重", "慢", "快", "新"], ans: 0, hint: "提不動的感覺。", rationale: "「輕」和「重」是反義詞。" },
+                { q: "5. 標點：這是誰的書包（　）", options: ["？", "。", "！", "，"], ans: 0, hint: "你在問別人問題。", rationale: "疑問句用「？」。" },
+                { q: "6. 標點：這朵花真美呀（　）", options: ["！", "。", "？", "、"], ans: 0, hint: "讚嘆的語氣。", rationale: "感嘆句用「！」。" },
+                { q: "7. 標點：我們在課室裡讀書（　）", options: ["。", "？", "！", "，"], ans: 0, hint: "說明一件事情。", rationale: "陳述句用「。」。" },
+                { q: "8. 代名詞：哥哥很用功，（　）考了第一名。", options: ["他", "她", "牠", "它"], ans: 0, hint: "代表男性的字。", rationale: "「他」代表男性第三人稱。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["我很喜歡吃蘋果。", "吃蘋果很喜歡我。", "我吃蘋果很喜歡。", "喜歡我很吃蘋果。"], ans: 0, hint: "誰 + 喜歡做 + 什麼", rationale: "「人物 + 動作 + 物品」是正確結構。" },
+                { q: "10. 詞語：太陽出來了，天氣很（　）。", options: ["溫暖", "寒冷", "冰凍", "潮濕"], ans: 0, hint: "太陽帶來的感覺。", rationale: "太陽帶來熱力，令人覺得「溫暖」。" }
+            ],
+            // 第三份
+            [
+                { q: "1. 量詞：筆盒裡有一（　）鉛筆。", options: ["枝", "個", "隻", "座"], ans: 0, hint: "細長條狀的文具。", rationale: "「枝」用來計算筆類。" },
+                { q: "2. 量詞：牆上掛了一（　）美麗的圖畫。", options: ["幅", "把", "棵", "件"], ans: 0, hint: "平面的畫作。", rationale: "「幅」用來計算圖畫。" },
+                { q: "3. 反義詞：「上」的相反詞是？", options: ["下", "左", "右", "中"], ans: 0, hint: "方向相反。", rationale: "「上」和「下」是反義詞。" },
+                { q: "4. 反義詞：「黑」的相反詞是？", options: ["白", "紅", "黃", "綠"], ans: 0, hint: "顏色的極端。", rationale: "「黑」和「白」是反義詞。" },
+                { q: "5. 標點：哎呀，我跌倒了，好痛啊（　）", options: ["！", "？", "。", "，"], ans: 0, hint: "表達強烈的感受。", rationale: "強烈情感用「！」。" },
+                { q: "6. 標點：爸爸在餐廳裡吃午飯（　）", options: ["。", "？", "！", "、"], ans: 0, hint: "句子結束了。", rationale: "陳述句結束用「。」。" },
+                { q: "7. 標點：你想吃甚麼水果（　）", options: ["？", "。", "！", "，"], ans: 0, hint: "等待別人回答。", rationale: "發問用「？」。" },
+                { q: "8. 代名詞：姐姐喜歡跳舞，（　）跳得很好看。", options: ["她", "他", "牠", "它"], ans: 0, hint: "代表女性的字。", rationale: "「她」代表女性第三人稱。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["妹妹在公園裡玩滑梯。", "在公園裡玩滑梯妹妹。", "玩滑梯妹妹在公園裡。", "妹妹玩滑梯在公園裡。"], ans: 0, hint: "誰 + 在哪裡 + 做什麼", rationale: "「人物 + 地點 + 動作」是標準結構。" },
+                { q: "10. 詞語：媽媽煮的飯菜真（　）！", options: ["美味", "難看", "辛苦", "美麗"], ans: 0, hint: "形容食物好吃。", rationale: "「美味」形容食物味道極佳。" }
+            ],
+            // 第四份
+            [
+                { q: "1. 量詞：我買了一（　）新鞋子。", options: ["雙", "隻", "件", "個"], ans: 0, hint: "鞋子通常是兩個一起的。", rationale: "成對的物品用「雙」或「對」。" },
+                { q: "2. 量詞：花園裡開了一（　）紅花。", options: ["朵", "棵", "片", "條"], ans: 0, hint: "形容花朵。", rationale: "「朵」用來計算花。" },
+                { q: "3. 反義詞：「快」的相反詞是？", options: ["慢", "停", "走", "跑"], ans: 0, hint: "速度不快。", rationale: "「快」和「慢」是反義詞。" },
+                { q: "4. 反義詞：「新」的相反詞是？", options: ["舊", "老", "壞", "破"], ans: 0, hint: "用過很久了。", rationale: "「新」和「舊」是反義詞。" },
+                { q: "5. 標點：你可以幫我拿水杯嗎（　）", options: ["？", "。", "！", "，"], ans: 0, hint: "提出請求的問題。", rationale: "發問句用「？」。" },
+                { q: "6. 標點：我們一起去玩吧（　）", options: ["！", "？", "。", "，"], ans: 0, hint: "表達興奮的建議。", rationale: "帶有感情的祈使/感嘆用「！」。" },
+                { q: "7. 標點：小明是一個好學生（　）", options: ["。", "？", "！", "，"], ans: 0, hint: "說明一個事實。", rationale: "陳述句用「。」。" },
+                { q: "8. 代名詞：這隻小狗很可愛，（　）的尾巴很短。", options: ["牠", "他", "她", "它"], ans: 0, hint: "動物的專用代名詞。", rationale: "「牠」代表動物。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["爸爸每天早上都喝咖啡。", "每天早上喝咖啡都爸爸。", "爸爸喝咖啡每天早上都。", "爸爸都喝咖啡每天早上。"], ans: 0, hint: "誰 + 時間 + 動作", rationale: "時間詞通常在主語之後或句首。" },
+                { q: "10. 詞語：這條裙子閃閃發光，非常（　）。", options: ["漂亮", "難看", "好聽", "美味"], ans: 0, hint: "形容外表好看。", rationale: "「漂亮」用來形容事物美麗。" }
+            ],
+            // 第五份
+            [
+                { q: "1. 量詞：老師派給我們每人一（　）畫紙。", options: ["張", "本", "塊", "個"], ans: 0, hint: "扁平薄薄的物品。", rationale: "「張」用來計算紙張。" },
+                { q: "2. 量詞：池塘裡有一（　）金魚在游水。", options: ["條", "隻", "片", "朵"], ans: 0, hint: "細長且會游動的動物。", rationale: "「條」常用於計算魚類。" },
+                { q: "3. 反義詞：「前」的相反詞是？", options: ["後", "左", "右", "中"], ans: 0, hint: "背對的方向。", rationale: "「前」和「後」是反義詞。" },
+                { q: "4. 反義詞：「冷」的相反詞是？", options: ["熱", "暖", "冰", "涼"], ans: 0, hint: "溫度很高。", rationale: "「冷」和「熱」是反義詞。" },
+                { q: "5. 標點：你的家在哪裡（　）", options: ["？", "。", "！", "，"], ans: 0, hint: "詢問地點。", rationale: "疑問句用「？」。" },
+                { q: "6. 標點：這個故事好聽極了（　）", options: ["！", "。", "？", "，"], ans: 0, hint: "非常讚賞的語氣。", rationale: "感嘆句用「！」。" },
+                { q: "7. 標點：弟弟已經睡著了（　）", options: ["。", "？", "！", "，"], ans: 0, hint: "描述已經發生的事。", rationale: "陳述句用「。」。" },
+                { q: "8. 代名詞：媽媽很辛苦，（　）每天都要上班。", options: ["她", "他", "牠", "它"], ans: 0, hint: "代表女性的字。", rationale: "「她」代表女性。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["我們星期日去圖書館借書。", "去圖書館借書我們星期日。", "我們借書星期日去圖書館。", "星期日借書我們去圖書館。"], ans: 0, hint: "人物 + 時間 + 地點 + 動作", rationale: "「誰在什麼時候去哪裡做什麼」。" },
+                { q: "10. 詞語：弟弟打破了花瓶，爸爸很（　）。", options: ["生氣", "開心", "快樂", "興奮"], ans: 0, hint: "不高興的情緒。", rationale: "做錯事會讓長輩「生氣」。" }
+            ],
+            // 第六份
+            [
+                { q: "1. 量詞：天氣冷了，要多穿一（　）衣服。", options: ["件", "條", "張", "把"], ans: 0, hint: "上衣的量詞。", rationale: "「件」用來計算衣服、事情。" },
+                { q: "2. 量詞：離開課室時，請關上這一（　）門。", options: ["扇", "塊", "個", "面"], ans: 0, hint: "可以開關的板狀物。", rationale: "「扇」用來計算門窗。" },
+                { q: "3. 反義詞：「左」的相反詞是？", options: ["右", "上", "下", "前"], ans: 0, hint: "方向。", rationale: "「左」和「右」是反義詞。" },
+                { q: "4. 反義詞：「哭」的相反詞是？", options: ["笑", "喊", "叫", "鬧"], ans: 0, hint: "開心的表情。", rationale: "「哭」和「笑」是反義詞。" },
+                { q: "5. 標點：你看見我的擦膠嗎（　）", options: ["？", "。", "！", "，"], ans: 0, hint: "找東西時的發問。", rationale: "疑問句用「？」。" },
+                { q: "6. 標點：哇，這個雪糕真大（　）", options: ["！", "。", "？", "，"], ans: 0, hint: "驚訝的語氣。", rationale: "感嘆句用「！」。" },
+                { q: "7. 標點：小鳥在天空中飛翔（　）", options: ["。", "？", "！", "，"], ans: 0, hint: "說明一件事。", rationale: "陳述句用「。」。" },
+                { q: "8. 代名詞：這是一張木桌子，（　）很堅固。", options: ["它", "他", "她", "牠"], ans: 0, hint: "沒有生命的物品。", rationale: "「它」用來代表死物。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["小狗在草地上開心地跑來跑去。", "小狗開心地跑來跑去在草地上。", "在草地上開心地跑來跑去小狗。", "跑來跑去在草地上小狗開心地。"], ans: 0, hint: "誰 + 在哪裡 + 怎樣地做什麼", rationale: "主語+地點+狀語+動詞。" },
+                { q: "10. 詞語：他每天都溫習功課，十分（　）。", options: ["勤力", "懶惰", "調皮", "開心"], ans: 0, hint: "很用功讀書。", rationale: "努力讀書做事就是「勤力」。" }
+            ],
+            // 第七份
+            [
+                { q: "1. 量詞：遠處有一（　）高高的山。", options: ["座", "個", "條", "棵"], ans: 0, hint: "巨大固定的物體。", rationale: "「座」用來計算山、建築物。" },
+                { q: "2. 量詞：河上建了一（　）木橋。", options: ["道", "把", "張", "隻"], ans: 0, hint: "長條狀且跨越兩地的建築。", rationale: "「道」或「座」可用來計算橋。" },
+                { q: "3. 反義詞：「遠」的相反詞是？", options: ["近", "長", "短", "高"], ans: 0, hint: "距離很短。", rationale: "「遠」和「近」是反義詞。" },
+                { q: "4. 反義詞：「粗」的相反詞是？", options: ["幼", "細", "大", "長"], ans: 0, hint: "樹幹很粗，樹枝很...", rationale: "「粗」和「幼(細)」是反義詞。" },
+                { q: "5. 標點：我們明天去哪裡玩呢（　）", options: ["？", "。", "！", "，"], ans: 0, hint: "帶有「呢」字的發問。", rationale: "疑問句用「？」。" },
+                { q: "6. 標點：快點跑呀，要下雨了（　）", options: ["！", "。", "？", "，"], ans: 0, hint: "著急的語氣。", rationale: "帶有強烈情緒用「！」。" },
+                { q: "7. 標點：同學們在操場上做體操（　）", options: ["。", "？", "！", "，"], ans: 0, hint: "句子完整結束。", rationale: "陳述句用「。」。" },
+                { q: "8. 代名詞：爺爺年紀大了，（　）每天去散步。", options: ["他", "她", "牠", "它"], ans: 0, hint: "年長男性的代名詞。", rationale: "「他」代表男性。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["老師教我們唱了一首好聽的歌。", "老師教一首好聽的歌我們唱了。", "我們唱了一首好聽的歌老師教。", "一首好聽的歌老師教我們唱了。"], ans: 0, hint: "誰教誰做甚麼", rationale: "「人物 + 動作 + 對象 + 事情」。" },
+                { q: "10. 詞語：跑完步後，我覺得非常（　）。", options: ["疲倦", "精神", "開心", "寒冷"], ans: 0, hint: "用光了力氣的感覺。", rationale: "運動後會感到「疲倦/累」。" }
+            ],
+            // 第八份
+            [
+                { q: "1. 量詞：夜空中有無數（　）星星。", options: ["粒", "隻", "件", "本"], ans: 0, hint: "細小圓圓的東西。", rationale: "「粒」或「顆」用來計算微小物品。" },
+                { q: "2. 量詞：天空飄著一（　）白雲。", options: ["朵", "張", "個", "把"], ans: 0, hint: "一團團軟綿綿的樣子。", rationale: "「朵」除了計花，也計雲彩。" },
+                { q: "3. 反義詞：「日」的相反詞是？", options: ["夜", "天", "月", "光"], ans: 0, hint: "白天與...", rationale: "「日(白晝)」和「夜(黑夜)」相對。" },
+                { q: "4. 反義詞：「對」的相反詞是？", options: ["錯", "好", "壞", "真"], ans: 0, hint: "答錯了。", rationale: "「對」和「錯」是反義詞。" },
+                { q: "5. 標點：為甚麼你要遲到（　）", options: ["？", "。", "！", "，"], ans: 0, hint: "詢問原因。", rationale: "疑問句用「？」。" },
+                { q: "6. 標點：你真是一個好孩子（　）", options: ["！", "。", "？", "，"], ans: 0, hint: "大力稱讚。", rationale: "強烈讚美用「！」。" },
+                { q: "7. 標點：我每天自己收拾書包（　）", options: ["。", "？", "！", "，"], ans: 0, hint: "說明好習慣。", rationale: "陳述句用「。」。" },
+                { q: "8. 代名詞：嫲嫲喜歡種花，（　）的花園很美。", options: ["她", "他", "牠", "它"], ans: 0, hint: "年長女性的代名詞。", rationale: "「她」代表女性。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["小明在白紙上畫了一隻小鳥。", "一隻小鳥在白紙上小明畫了。", "小明畫了一隻小鳥在白紙上。", "在白紙上畫了一隻小鳥小明。"], ans: 0, hint: "誰 + 在哪裡 + 做了什麼", rationale: "「人物 + 地點 + 動作 + 物品」。" },
+                { q: "10. 詞語：上課時，我們應該（　）聽書。", options: ["專心", "大聲", "隨便", "睡覺"], ans: 0, hint: "集中精神。", rationale: "上課需要「專心」。" }
+            ],
+            // 第九份
+            [
+                { q: "1. 量詞：這是一（　）清澈的小河。", options: ["條", "個", "座", "隻"], ans: 0, hint: "長長流動的水。", rationale: "「條」計算細長的事物如河。" },
+                { q: "2. 量詞：我們唱了一（　）生日歌。", options: ["首", "件", "本", "張"], ans: 0, hint: "歌曲的量詞。", rationale: "「首」用來計算詩歌。" },
+                { q: "3. 反義詞：「出」的相反詞是？", options: ["入", "來", "去", "走"], ans: 0, hint: "進入。", rationale: "「出」和「入(進)」是反義詞。" },
+                { q: "4. 反義詞：「軟」的相反詞是？", options: ["硬", "輕", "重", "大"], ans: 0, hint: "石頭摸起來很...", rationale: "「軟」和「硬」是反義詞。" },
+                { q: "5. 標點：這個蘋果是誰買的（　）", options: ["？", "。", "！", "，"], ans: 0, hint: "不知道是誰。", rationale: "疑問句用「？」。" },
+                { q: "6. 標點：救命啊，有火警（　）", options: ["！", "。", "？", "，"], ans: 0, hint: "非常緊急的呼叫。", rationale: "緊急情況用「！」。" },
+                { q: "7. 標點：我喝了一杯水（　）", options: ["。", "？", "！", "，"], ans: 0, hint: "說完一件小事。", rationale: "陳述句用「。」。" },
+                { q: "8. 代名詞：這本書很好看，（　）是圖書館借來的。", options: ["它", "他", "她", "牠"], ans: 0, hint: "死物的代名詞。", rationale: "「它」代表物品。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["這棵樹上長滿了紅紅的蘋果。", "紅紅的蘋果長滿了這棵樹上。", "這棵樹上紅紅的蘋果長滿了。", "長滿了紅紅的蘋果這棵樹上。"], ans: 0, hint: "哪裡 + 發生什麼事 + 什麼東西", rationale: "「地點 + 動詞 + 名詞」。" },
+                { q: "10. 詞語：猴子會自己剝香蕉皮，非常（　）。", options: ["聰明", "愚笨", "勤力", "懶惰"], ans: 0, hint: "腦筋靈活。", rationale: "腦筋轉得快就是「聰明」。" }
+            ],
+            // 第十份
+            [
+                { q: "1. 量詞：睡房裡有一（　）舒服的床。", options: ["張", "隻", "個", "件"], ans: 0, hint: "有平面的家具。", rationale: "「張」用來計算床、桌子。" },
+                { q: "2. 量詞：廚房裡有一（　）切菜的刀。", options: ["把", "條", "座", "本"], ans: 0, hint: "有手柄的工具。", rationale: "「把」用來計算有柄的器具。" },
+                { q: "3. 反義詞：「來」的相反詞是？", options: ["去", "走", "停", "跑"], ans: 0, hint: "離開這裡。", rationale: "「來」和「去」是反義詞。" },
+                { q: "4. 反義詞：「肥」的相反詞是？", options: ["瘦", "高", "矮", "大"], ans: 0, hint: "體型比較單薄。", rationale: "「肥(胖)」和「瘦」是反義詞。" },
+                { q: "5. 標點：你明白老師的話嗎（　）", options: ["？", "。", "！", "，"], ans: 0, hint: "確認別人懂不懂。", rationale: "疑問句用「？」。" },
+                { q: "6. 標點：太棒了，我們贏了比賽（　）", options: ["！", "。", "？", "，"], ans: 0, hint: "非常興奮。", rationale: "強烈喜悅用「！」。" },
+                { q: "7. 標點：大家都在洗手準備吃飯（　）", options: ["。", "？", "！", "，"], ans: 0, hint: "陳述現狀。", rationale: "陳述句用「。」。" },
+                { q: "8. 代名詞：同學跌倒了，我們快去扶（　）起來。", options: ["他", "牠", "它", "我"], ans: 0, hint: "代表其他人的字。", rationale: "「他」可泛指第三人稱的人類。" },
+                { q: "9. 重組句子：選出正確的句子。", options: ["新年時，大家都很開心。", "大家都很開心，新年時。", "開心大家都很，新年時。", "新年時，都很大家開心。"], ans: 0, hint: "時間 + 誰 + 感覺", rationale: "時間狀語可放句首，後接主語及形容詞。" },
+                { q: "10. 詞語：農曆新年到處都有舞獅，十分（　）。", options: ["熱鬧", "安靜", "寒冷", "可怕"], ans: 0, hint: "人多聲音多，充滿喜氣。", rationale: "節日氣氛濃厚，人多歡樂就是「熱鬧」。" }
+            ]
+        ];
+
+        let currentQuizIndex = 0;
+
+        // 初始化：生成首頁的10個按鈕
+        window.onload = function() {
+            const menuContainer = document.getElementById('menu-container');
+            for (let i = 0; i < allQuizzes.length; i++) {
+                const btn = document.createElement('button');
+                btn.className = 'menu-btn';
+                btn.innerHTML = `📝 第 ${i + 1} 份`;
+                btn.onclick = () => openQuiz(i);
+                menuContainer.appendChild(btn);
+            }
+        };
+
+        // 打開選定的工作紙
+        function openQuiz(index) {
+            currentQuizIndex = index;
+            document.getElementById('home-screen').style.display = 'none';
+            document.getElementById('quiz-screen').style.display = 'block';
+            document.getElementById('quiz-title').innerText = `工作紙 第 ${index + 1} 份`;
+            document.getElementById('result-display').innerHTML = ''; // 清空上次成績
+            
+            renderQuiz(index);
+            window.scrollTo(0, 0); // 捲動到最頂
+        }
+
+        // 返回主頁
+        function goHome() {
+            document.getElementById('quiz-screen').style.display = 'none';
+            document.getElementById('home-screen').style.display = 'block';
+            window.scrollTo(0, 0);
+        }
+
+        // 渲染題目
+        function renderQuiz(index) {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = ''; // 清空舊題目
+            
+            const quizData = allQuizzes[index];
+            
+            quizData.forEach((item, qIndex) => {
+                let optionsHtml = '';
+                item.options.forEach((opt, optIndex) => {
+                    optionsHtml += `
+                        <label class="option-label">
+                            <input type="radio" name="q${qIndex}" value="${optIndex}">
+                            ${opt}
+                        </label>
+                    `;
+                });
+
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.innerHTML = `
+                    <div class="question-text">${item.q}</div>
+                    <div class="options">${optionsHtml}</div>
+                    <div class="actions">
+                        <button class="btn-hint" onclick="toggleHint(${qIndex})">💡 給我提示</button>
+                    </div>
+                    <div id="hint-${qIndex}" class="hint-box">${item.hint}</div>
+                    <div id="feedback-${qIndex}" class="feedback-area"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // 顯示/隱藏提示
+        function toggleHint(qIndex) {
+            const hintBox = document.getElementById(`hint-${qIndex}`);
+            if (hintBox.style.display === 'none' || hintBox.style.display === '') {
+                hintBox.style.display = 'block';
+            } else {
+                hintBox.style.display = 'none';
+            }
+        }
+
+        // 檢查答案
+        function checkAnswers() {
+            let score = 0;
+            const quizData = allQuizzes[currentQuizIndex];
+            
+            quizData.forEach((item, qIndex) => {
+                const selected = document.querySelector(`input[name="q${qIndex}"]:checked`);
+                const feedbackBox = document.getElementById(`feedback-${qIndex}`);
+                
+                feedbackBox.style.display = 'block';
+                
+                if (selected) {
+                    const selectedVal = parseInt(selected.value);
+                    if (selectedVal === item.ans) {
+                        score++;
+                        feedbackBox.className = 'feedback-area correct';
+                        feedbackBox.innerHTML = `<strong>✅ 答對了！</strong><br>${item.rationale}`;
+                    } else {
+                        feedbackBox.className = 'feedback-area incorrect';
+                        feedbackBox.innerHTML = `<strong>❌ 答錯了喔。</strong> 正確答案是「${item.options[item.ans]}」。<br>${item.rationale}`;
+                    }
+                } else {
+                    feedbackBox.className = 'feedback-area incorrect';
+                    feedbackBox.innerHTML = `<strong>⚠️ 你還沒有回答這題喔！</strong>`;
+                }
+            });
+
+            const resultDisplay = document.getElementById('result-display');
+            resultDisplay.innerHTML = `🌟 你的總分是：${score} / 10 🌟`;
+            
+            if (score === 10) {
+                resultDisplay.innerHTML += `<br>太棒了！全部答對！🎉`;
+            } else if (score >= 6) {
+                resultDisplay.innerHTML += `<br>表現得不錯喔！繼續努力！💪`;
+            } else {
+                resultDisplay.innerHTML += `<br>不要灰心，再溫習一下就會進步的！加油！📚`;
+            }
+            
+            // 畫面捲動到最下方看分數
+            window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
